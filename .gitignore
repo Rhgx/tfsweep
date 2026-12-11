@@ -1,0 +1,16 @@
+# Build output
+/tfsweep
+/tfsweep.exe
+/tfsweep-*
+*.syso
+*.test
+coverage.out
+
+# The interface's dependencies and build (go generate ./internal/ui)
+internal/ui/web/node_modules/
+internal/ui/web/dist/*
+!internal/ui/web/dist/.gitkeep
+*.tsbuildinfo
+
+# Local benchmark and SDK test results
+testing/results/

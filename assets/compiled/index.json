@@ -1,0 +1,507 @@
+{
+ "skin_families": 8,
+ "restore": [
+  {
+   "class": "demoman",
+   "bodygroups": [
+    "bullets",
+    "dogtags",
+    "grenades"
+   ],
+   "model": "demoman/grenades"
+  },
+  {
+   "class": "demoman",
+   "bodygroups": [
+    "dogtags",
+    "grenades"
+   ],
+   "model": "demoman/grenades"
+  },
+  {
+   "class": "demoman",
+   "bodygroups": [
+    "grenades"
+   ],
+   "model": "demoman/grenades"
+  },
+  {
+   "class": "demoman",
+   "bodygroups": [
+    "grenades",
+    "hat"
+   ],
+   "model": "demoman/grenades"
+  },
+  {
+   "class": "demoman",
+   "bodygroups": [
+    "shoes"
+   ],
+   "model": "demoman/shoes"
+  },
+  {
+   "class": "demoman",
+   "bodygroups": [
+    "shoes",
+    "shoes_socks"
+   ],
+   "model": "demoman/shoes"
+  },
+  {
+   "class": "engineer",
+   "bodygroups": [
+    "backpack",
+    "hat",
+    "headphones"
+   ],
+   "model": "engineer/hat"
+  },
+  {
+   "class": "engineer",
+   "bodygroups": [
+    "dogtags",
+    "hat"
+   ],
+   "model": "engineer/hat"
+  },
+  {
+   "class": "engineer",
+   "bodygroups": [
+    "dogtags",
+    "hat",
+    "headphones"
+   ],
+   "model": "engineer/hat"
+  },
+  {
+   "class": "engineer",
+   "bodygroups": [
+    "hat"
+   ],
+   "model": "engineer/hat"
+  },
+  {
+   "class": "engineer",
+   "bodygroups": [
+    "hat",
+    "head"
+   ],
+   "model": "engineer/hat"
+  },
+  {
+   "class": "engineer",
+   "bodygroups": [
+    "hat",
+    "head",
+    "headphones"
+   ],
+   "model": "engineer/hat"
+  },
+  {
+   "class": "engineer",
+   "bodygroups": [
+    "hat",
+    "headphones"
+   ],
+   "model": "engineer/hat"
+  },
+  {
+   "class": "heavy",
+   "bodygroups": [
+    "bullets"
+   ],
+   "model": "heavy/bullets"
+  },
+  {
+   "class": "heavy",
+   "bodygroups": [
+    "bullets",
+    "dogtags",
+    "grenades"
+   ],
+   "model": "heavy/bullets"
+  },
+  {
+   "class": "heavy",
+   "bodygroups": [
+    "bullets",
+    "grenades"
+   ],
+   "model": "heavy/bullets"
+  },
+  {
+   "class": "heavy",
+   "bodygroups": [
+    "hands"
+   ],
+   "model": "heavy/hands"
+  },
+  {
+   "class": "medic",
+   "bodygroups": [
+    "backpack",
+    "medic_backpack"
+   ],
+   "model": "medic/medic_backpack"
+  },
+  {
+   "class": "pyro",
+   "bodygroups": [
+    "backpack"
+   ],
+   "model": "pyro/backpack"
+  },
+  {
+   "class": "pyro",
+   "bodygroups": [
+    "backpack",
+    "grenades"
+   ],
+   "model": "pyro/backpack-grenades"
+  },
+  {
+   "class": "pyro",
+   "bodygroups": [
+    "backpack",
+    "hat",
+    "headphones"
+   ],
+   "model": "pyro/backpack"
+  },
+  {
+   "class": "pyro",
+   "bodygroups": [
+    "backpack",
+    "medic_backpack"
+   ],
+   "model": "pyro/backpack"
+  },
+  {
+   "class": "pyro",
+   "bodygroups": [
+    "bullets",
+    "dogtags",
+    "grenades"
+   ],
+   "model": "pyro/grenades"
+  },
+  {
+   "class": "pyro",
+   "bodygroups": [
+    "dogtags",
+    "grenades"
+   ],
+   "model": "pyro/grenades"
+  },
+  {
+   "class": "pyro",
+   "bodygroups": [
+    "grenades"
+   ],
+   "model": "pyro/grenades"
+  },
+  {
+   "class": "pyro",
+   "bodygroups": [
+    "grenades",
+    "head"
+   ],
+   "model": "pyro/grenades-head"
+  },
+  {
+   "class": "pyro",
+   "bodygroups": [
+    "hat",
+    "head"
+   ],
+   "model": "pyro/head"
+  },
+  {
+   "class": "pyro",
+   "bodygroups": [
+    "hat",
+    "head",
+    "headphones"
+   ],
+   "model": "pyro/head"
+  },
+  {
+   "class": "pyro",
+   "bodygroups": [
+    "head"
+   ],
+   "model": "pyro/head"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "backpack",
+    "hat",
+    "headphones"
+   ],
+   "model": "scout/hat-headphones"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "bullets",
+    "dogtags",
+    "grenades"
+   ],
+   "model": "scout/dogtags"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "dogtags"
+   ],
+   "model": "scout/dogtags"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "dogtags",
+    "grenades"
+   ],
+   "model": "scout/dogtags"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "dogtags",
+    "hat"
+   ],
+   "model": "scout/dogtags-hat"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "dogtags",
+    "hat",
+    "headphones"
+   ],
+   "model": "scout/dogtags-hat-headphones"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "dogtags",
+    "headphones"
+   ],
+   "model": "scout/dogtags-headphones"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "hat"
+   ],
+   "model": "scout/hat"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "hat",
+    "head",
+    "headphones"
+   ],
+   "model": "scout/hat-headphones"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "hat",
+    "headphones"
+   ],
+   "model": "scout/hat-headphones"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "hat",
+    "headphones",
+    "whole_head"
+   ],
+   "model": "scout/hat-headphones"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "headphones"
+   ],
+   "model": "scout/headphones"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "shoes",
+    "shoes_socks"
+   ],
+   "model": "scout/shoes_socks"
+  },
+  {
+   "class": "scout",
+   "bodygroups": [
+    "shoes_socks"
+   ],
+   "model": "scout/shoes_socks"
+  },
+  {
+   "class": "sniper",
+   "bodygroups": [
+    "backpack",
+    "hat",
+    "headphones"
+   ],
+   "model": "sniper/hat"
+  },
+  {
+   "class": "sniper",
+   "bodygroups": [
+    "bullets",
+    "dogtags",
+    "grenades"
+   ],
+   "model": "sniper/bullets"
+  },
+  {
+   "class": "sniper",
+   "bodygroups": [
+    "dogtags",
+    "hat"
+   ],
+   "model": "sniper/hat"
+  },
+  {
+   "class": "sniper",
+   "bodygroups": [
+    "dogtags",
+    "hat",
+    "headphones"
+   ],
+   "model": "sniper/hat"
+  },
+  {
+   "class": "sniper",
+   "bodygroups": [
+    "hat"
+   ],
+   "model": "sniper/hat"
+  },
+  {
+   "class": "sniper",
+   "bodygroups": [
+    "hat",
+    "head"
+   ],
+   "model": "sniper/hat"
+  },
+  {
+   "class": "sniper",
+   "bodygroups": [
+    "hat",
+    "head",
+    "headphones"
+   ],
+   "model": "sniper/hat"
+  },
+  {
+   "class": "sniper",
+   "bodygroups": [
+    "hat",
+    "headphones"
+   ],
+   "model": "sniper/hat"
+  },
+  {
+   "class": "soldier",
+   "bodygroups": [
+    "backpack",
+    "hat",
+    "headphones"
+   ],
+   "model": "soldier/hat"
+  },
+  {
+   "class": "soldier",
+   "bodygroups": [
+    "bullets",
+    "dogtags",
+    "grenades"
+   ],
+   "model": "soldier/grenades"
+  },
+  {
+   "class": "soldier",
+   "bodygroups": [
+    "bullets",
+    "grenades"
+   ],
+   "model": "soldier/grenades"
+  },
+  {
+   "class": "soldier",
+   "bodygroups": [
+    "dogtags",
+    "grenades"
+   ],
+   "model": "soldier/grenades"
+  },
+  {
+   "class": "soldier",
+   "bodygroups": [
+    "dogtags",
+    "hat"
+   ],
+   "model": "soldier/hat"
+  },
+  {
+   "class": "soldier",
+   "bodygroups": [
+    "dogtags",
+    "hat",
+    "headphones"
+   ],
+   "model": "soldier/hat"
+  },
+  {
+   "class": "soldier",
+   "bodygroups": [
+    "grenades"
+   ],
+   "model": "soldier/grenades"
+  },
+  {
+   "class": "soldier",
+   "bodygroups": [
+    "grenades",
+    "hat"
+   ],
+   "model": "soldier/grenades-hat"
+  },
+  {
+   "class": "soldier",
+   "bodygroups": [
+    "hat"
+   ],
+   "model": "soldier/hat"
+  },
+  {
+   "class": "soldier",
+   "bodygroups": [
+    "hat",
+    "head",
+    "headphones"
+   ],
+   "model": "soldier/hat"
+  },
+  {
+   "class": "soldier",
+   "bodygroups": [
+    "hat",
+    "headphones"
+   ],
+   "model": "soldier/hat"
+  }
+ ]
+}

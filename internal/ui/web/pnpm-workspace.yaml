@@ -1,0 +1,3 @@
+# Makes this folder its own pnpm root, so a pnpm-workspace.yaml in a parent folder is never used.
+packages:
+  - .
