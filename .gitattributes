@@ -1,0 +1,20 @@
+# LF everywhere, so gofmt and the tests see the same bytes on Windows checkouts (CI runs on windows-latest).
+* text=auto eol=lf
+
+# Game files, demos, images and release archives.
+*.mdl binary
+*.vvd binary
+*.vtx binary
+*.phy binary
+*.pcf binary
+*.dem binary
+*.vtf binary
+*.jpg binary
+*.png binary
+*.ico binary
+*.exe binary
+*.zip binary
+*.tar.gz binary
+
+# Source model compile scripts, not QuakeC: kept out of GitHub's language stats.
+*.qc linguist-detectable=false

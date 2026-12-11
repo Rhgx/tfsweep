@@ -1,0 +1,103 @@
+# Pushing a tag like v0.1.0 builds TF Sweep for Windows and Linux (amd64 and arm64) and puts the
+# archives and their checksums on a draft GitHub release for that tag, to be checked and published by
+# hand. Running it by hand builds the same archives as version "dev" and keeps them as workflow artifacts.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: internal/ui/web/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          # No dependency cache here: a release should build from a clean install, not a restored cache.
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go generate ./internal/ui
+      - run: test -f internal/ui/web/dist/index.html
+      - run: go test ./...
+
+      - name: Version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version=dev
+          fi
+          # Windows version resources take numbers only: 0.1.0-beta.1 becomes 0.1.0, dev becomes 0.0.0.
+          numeric="${version%%-*}"
+          if [[ ! "$numeric" =~ ^[0-9]+(\.[0-9]+){0,3}$ ]]; then
+            numeric=0.0.0
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "WINRES_VERSION=$numeric" >> "$GITHUB_ENV"
+
+      # Icon and version info for the Windows exe: cmd/tfsweep/rsrc_windows_<arch>.syso, which go build
+      # links into Windows builds only.
+      - name: Windows resources
+        run: |
+          go run github.com/tc-hib/go-winres@v0.3.3 make \
+            --in cmd/tfsweep/winres/winres.json \
+            --out cmd/tfsweep/rsrc \
+            --arch amd64,arm64 \
+            --product-version "$WINRES_VERSION" \
+            --file-version "$WINRES_VERSION"
+
+      - name: Build
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          mkdir -p dist
+          ldflags="-s -w -X tfsweep/internal/build.ToolVersion=$VERSION"
+          for target in windows/amd64 windows/arm64 linux/amd64 linux/arm64; do
+            goos="${target%/*}"
+            goarch="${target#*/}"
+            name="tfsweep-$VERSION-$goos-$goarch"
+            stage="build/$name"
+            mkdir -p "$stage"
+            cp README.md LICENSE THIRD_PARTY_NOTICES.txt "$stage/"
+            if [ "$goos" = windows ]; then
+              GOOS="$goos" GOARCH="$goarch" go build -trimpath -ldflags "$ldflags -H=windowsgui" -o "$stage/tfsweep.exe" ./cmd/tfsweep
+              (cd "$stage" && zip -q -X "$GITHUB_WORKSPACE/dist/$name.zip" tfsweep.exe README.md LICENSE THIRD_PARTY_NOTICES.txt)
+            else
+              GOOS="$goos" GOARCH="$goarch" go build -trimpath -ldflags "$ldflags" -o "$stage/tfsweep" ./cmd/tfsweep
+              # In a folder of its own, so unpacking does not scatter the files into the current one.
+              tar -czf "dist/$name.tar.gz" -C build "$name"
+            fi
+          done
+          (cd dist && sha256sum -- *.zip *.tar.gz > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: tfsweep-${{ env.VERSION }}
+          path: dist/*
+          if-no-files-found: error
+
+      # A re-run for the same tag replaces the files on the existing release instead of making another.
+      # The list includes drafts, which a lookup by tag does not find.
+      - if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing="$(gh release list --limit 100 --json tagName --jq ".[] | select(.tagName == \"$GITHUB_REF_NAME\") | .tagName")"
+          if [ -n "$existing" ]; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --draft --title "TF Sweep $GITHUB_REF_NAME" --generate-notes
+          fi

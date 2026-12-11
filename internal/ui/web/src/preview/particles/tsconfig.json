@@ -1,0 +1,18 @@
+{
+  // The particle engine is adapted from github.com/Rhgx/warpaint-viewer and keeps its settings:
+  // strict, but without noUncheckedIndexedAccess, which would add about 190 index guards to its
+  // hot loops. The page reads its declarations (tsc -b).
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "noUncheckedIndexedAccess": false,
+    "rootDir": ".",
+    "outDir": "../../../node_modules/.cache/particles-types",
+    "tsBuildInfoFile": "../../../node_modules/.cache/particles-types/tsbuildinfo"
+  },
+  "include": ["*.ts"],
+  "exclude": [],
+  "references": []
+}

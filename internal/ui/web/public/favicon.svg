@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <clipPath id="front">
+      <rect x="0" y="128" width="256" height="128" transform="rotate(-24 128 128)"/>
+    </clipPath>
+    <mask id="back-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#fff"/>
+      <circle cx="128" cy="128" r="88" fill="#000"/>
+    </mask>
+    <mask id="logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#fff"/>
+      <g clip-path="url(#front)">
+        <path fill="#000" fill-rule="evenodd" stroke="#000" stroke-width="14" stroke-linejoin="round" transform="rotate(-24 128 128)" d="M8 128 A120 42 0 1 0 248 128 A120 42 0 1 0 8 128 Z M22 122 A106 30 0 1 1 234 122 A106 30 0 1 1 22 122 Z"/>
+      </g>
+    </mask>
+  </defs>
+  <path fill="#4F83E3" fill-rule="evenodd" mask="url(#back-mask)" transform="rotate(-24 128 128)" d="M8 128 A120 42 0 1 0 248 128 A120 42 0 1 0 8 128 Z M22 122 A106 30 0 1 1 234 122 A106 30 0 1 1 22 122 Z"/>
+  <g mask="url(#logo-mask)">
+    <g transform="translate(128, 128) scale(2.14) translate(-50, -50) rotate(8 50 50)" fill="#CF6A32">
+      <path d="M 87.67 55.00 A 38 38 0 0 1 55.00 87.67 L 55.00 63.93 A 14.8 14.8 0 0 0 63.93 55.00 Z"/>
+      <path d="M 87.67 55.00 A 38 38 0 0 1 55.00 87.67 L 55.00 63.93 A 14.8 14.8 0 0 0 63.93 55.00 Z" transform="rotate(90 50 50)"/>
+      <path d="M 87.67 55.00 A 38 38 0 0 1 55.00 87.67 L 55.00 63.93 A 14.8 14.8 0 0 0 63.93 55.00 Z" transform="rotate(180 50 50)"/>
+      <path d="M 87.67 55.00 A 38 38 0 0 1 55.00 87.67 L 55.00 63.93 A 14.8 14.8 0 0 0 63.93 55.00 Z" transform="rotate(270 50 50)"/>
+    </g>
+  </g>
+  <g clip-path="url(#front)">
+    <path fill="#4F83E3" fill-rule="evenodd" transform="rotate(-24 128 128)" d="M8 128 A120 42 0 1 0 248 128 A120 42 0 1 0 8 128 Z M22 122 A106 30 0 1 1 234 122 A106 30 0 1 1 22 122 Z"/>
+  </g>
+</svg>

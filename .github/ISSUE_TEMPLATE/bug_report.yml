@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in TF Sweep or a build it made is broken or behaves unexpectedly.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: TF Sweep version
+      placeholder: 0.1.0 (the release you downloaded, or the output of tfsweep version)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      placeholder: Windows 11 / Ubuntu 24.04
+  - type: dropdown
+    id: output
+    attributes:
+      label: Output
+      options:
+        - tf/custom
+        - Cueki's Preloader
+        - Not relevant (the app itself)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Remove cosmetics and unusual effects, then Build
+        2. ...
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, error text or logs
+      description: Drag files here. If the Windows app window does not open, %LocalAppData%\tfsweep\window.log helps.
